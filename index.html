@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusTrack - Student Attendance Manager</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>CampusTrack</h1><p>Student Attendance & Study Manager | BCA Project</p></header>
+<main>
+<section class="card"><h2>Dashboard</h2><div id="stats">Total Students: <b id="total">0</b> | Pending Assignment: <b id="pending">0</b></div></section>
+<section class="card"><h2>Add Student</h2>
+<input id="sName" placeholder="Student Name"><input id="sRoll" placeholder="Roll No">
+<select id="sSem"><option>Sem 5</option><option>Sem 6</option></select>
+<button onclick="addStudent()">Add Student</button></section>
+<section class="card"><h2>Students List</h2><div id="list"></div></section>
+<section class="card"><h2>Add Assignment</h2>
+<input id="aTitle" placeholder="Assignment Title"><input id="aSub" placeholder="Subject - DBMS / Java / CN"><input type="date" id="aDate">
+<button onclick="addAssignment()">Add Assignment</button><div id="alist"></div></section>
+</main>
+<script src="script.js"></script>
+</body></html>
