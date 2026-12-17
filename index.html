@@ -1,9 +1,72 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CampusTrack</title><link rel="stylesheet" href="style.css"></head><body>
-<div class="layout"><aside class="sidebar"><h2>CampusTrack</h2><button class="nav active" onclick="showSlide(1,this)">1. Dashboard</button><button class="nav" onclick="showSlide(2,this)">2. Students & Assignments</button><button class="nav" onclick="showSlide(3,this)">3. Notes</button><p class="side-note">BCA Project<br>Mihir Yogi</p></aside>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusTrack - BCA Project</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+<header class="top">
+  <div class="logo">🎓 CampusTrack <span>BCA Project</span></div>
+  <nav>
+    <button class="nav active" onclick="showTab('dashboard',this)">Dashboard</button>
+    <button class="nav" onclick="showTab('students',this)">Students</button>
+    <button class="nav" onclick="showTab('notes',this)">Notes</button>
+  </nav>
+  <p class="name">Mihir Yogi</p>
+</header>
+
 <main>
-<section id="slide1" class="slide active"><h1>Dashboard</h1><div class="cards"><div class="stat">Total Students<br><b id="total">0</b></div><div class="stat">Attendance %<br><b id="attPer">0%</b></div><div class="stat">Pending Assignment<br><b id="pending">0</b></div></div><h3>Recent Students</h3><div id="recent"></div></section>
-<section id="slide2" class="slide"><h1>Students & Assignments</h1><div class="card"><h3>Add Student</h3><input id="sName" placeholder="Student Name"><input id="sRoll" placeholder="Roll No"><select id="sSem"><option>Sem 5</option><option>Sem 6</option></select><button onclick="addStudent()">Add Student</button></div>
-<div class="card"><h3>Students List</h3><p class="hint">50 student bhi honge to sirf ye dabba scroll hoga.</p><div id="studentBox"></div></div>
-<div class="card"><h3>Add Assignment</h3><input id="aTitle" placeholder="Assignment Title"><input id="aSub" placeholder="Subject"><input type="date" id="aDate"><button onclick="addAssignment()">Add Assignment</button><div id="alist"></div></div></section>
-<section id="slide3" class="slide"><h1>Notes</h1><div class="card"><h3>DBMS</h3><p>DBMS me data ko table me save karte hai. Primary Key har row ko alag rakhti hai.</p></div><div class="card"><h3>Java</h3><p>Java me har kaam class ke andar hota hai. Main method se program start hota hai.</p></div><div class="card"><h3>Computer Networks</h3><p>Network me 2 ya jyada computer ko jodte hai taaki data share ho sake. OSI me 7 layers hoti hai.</p></div></section>
-</main></div><script src="script.js"></script></body></html>
+<!-- DASHBOARD -->
+<section id="dashboard" class="tab active">
+  <h1>Dashboard</h1>
+  <div class="cards">
+    <div class="card"><span>Total Students</span><b id="totalStudents">0</b></div>
+    <div class="card"><span>Attendance %</span><b id="attPer">0%</b></div>
+    <div class="card"><span>Pending Assignment</span><b id="pendingCount">0</b></div>
+  </div>
+  <h2>Recent Students</h2>
+  <div id="recentList" class="list-box"></div>
+</section>
+
+<!-- STUDENTS + ASSIGNMENTS -->
+<section id="students" class="tab">
+  <h1>Students & Assignments</h1>
+  <div class="box">
+    <h3>Add Student</h3>
+    <input id="studentName" placeholder="Student ka naam likho">
+    <select id="studentClass"><option>BCA 1st Year</option><option>BCA 2nd Year</option><option>BCA 3rd Year</option></select>
+    <button class="primary" onclick="addStudent()">+ Add Student</button>
+  </div>
+
+  <h3>Students List</h3>
+  <div id="studentList" class="list-box scroll"></div>
+
+  <div class="box">
+    <h3>Assignments</h3>
+    <label>Assignment ka naam</label>
+    <input id="assignTitle" placeholder="Jaise: DBMS Assignment 1">
+    <label>Subject</label>
+    <select id="assignSubject"><option>DBMS</option><option>Java</option><option>Computer Networks</option><option>Python</option></select>
+    <label>Jama karne ki tarikh - Calendar pe click karo</label>
+    <input id="assignDate" type="date">
+    <button class="primary" onclick="addAssignment()">+ Add</button>
+  </div>
+  <div id="assignList" class="list-box"></div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="tab">
+  <h1>Notes</h1>
+  <div class="box">
+    <textarea id="noteText" rows="4" placeholder="Yaha apna note likho..."></textarea>
+    <button class="primary" onclick="addNote()">Save Note</button>
+  </div>
+  <div id="noteList" class="list-box"></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
